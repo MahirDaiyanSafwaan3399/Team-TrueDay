@@ -1,0 +1,7 @@
+data/
+tests/
+deck/
+*.pdf
+.git/
+__pycache__/
+.pytest_cache/

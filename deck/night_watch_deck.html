@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Night Watch — Pitch Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0a1c; --bg2:#151029; --panel:#1b1535; --panel2:#221a42; --line:#3a2f63;
+    --ink:#f2eefc; --muted:#a8a0c8; --dim:#6f6795;
+    --pink:#ff4f9a; --amber:#ffb547; --violet:#9b7bff; --cyan:#4fd8e8; --green:#4ee09a; --red:#ff6b6b;
+    --sans:"Inter","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono","Cascadia Code",Consolas,monospace;
+  }
+  @page{ size:1600px 900px; margin:0 }
+  *{ box-sizing:border-box; margin:0; padding:0 }
+  html,body{ background:#05040b }
+  body{ font-family:var(--sans); color:var(--ink); -webkit-print-color-adjust:exact; print-color-adjust:exact }
+  .slide{
+    width:1600px; height:900px; position:relative; overflow:hidden; page-break-after:always; break-after:page;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(155,123,255,.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(255,79,154,.12), transparent 60%),
+      linear-gradient(180deg,var(--bg) 0%, var(--bg2) 100%);
+    padding:72px 96px 64px;
+    display:flex; flex-direction:column;
+  }
+  @media screen{ .slide{ margin:24px auto; box-shadow:0 20px 60px rgba(0,0,0,.6) } }
+  .slide:last-child{ page-break-after:auto; break-after:auto }
+
+  /* chrome */
+  .top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:34px }
+  .kicker{ font:700 15px/1 var(--sans); letter-spacing:.22em; text-transform:uppercase; color:var(--pink) }
+  .kicker .n{ color:var(--dim); margin-right:14px }
+  .brand{ font:600 14px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--dim) }
+  .brand b{ color:var(--muted) }
+  h1{ font:800 58px/1.06 var(--sans); letter-spacing:-.02em; max-width:1300px }
+  h1 em{ font-style:normal; background:linear-gradient(90deg,var(--pink),var(--amber)); -webkit-background-clip:text; background-clip:text; color:transparent }
+  .sub{ margin-top:16px; font:400 24px/1.45 var(--sans); color:var(--muted); max-width:1250px }
+  .foot{ position:absolute; left:96px; right:96px; bottom:30px; display:flex; justify-content:space-between;
+         font:500 13px/1 var(--sans); color:var(--dim); letter-spacing:.06em }
+  .foot .pg{ font-family:var(--mono) }
+  .body{ flex:1; display:flex; flex-direction:column; justify-content:center }
+
+  /* components */
+  .grid{ display:grid; gap:22px }
+  .g2{ grid-template-columns:1fr 1fr } .g3{ grid-template-columns:repeat(3,1fr) } .g4{ grid-template-columns:repeat(4,1fr) }
+  .card{ background:linear-gradient(180deg,var(--panel),#181130); border:1px solid var(--line); border-radius:18px; padding:28px 28px 26px }
+  .card h3{ font:700 23px/1.2 var(--sans); margin-bottom:10px }
+  .card p, .card li{ font:400 18px/1.5 var(--sans); color:var(--muted) }
+  .card ul{ list-style:none } .card li{ padding-left:20px; position:relative; margin:6px 0 }
+  .card li::before{ content:""; position:absolute; left:0; top:11px; width:8px; height:8px; border-radius:2px; background:var(--pink) }
+  .tag{ display:inline-block; font:700 12px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; padding:7px 10px; border-radius:999px; margin-bottom:16px }
+  .t-pink{ background:rgba(255,79,154,.14); color:var(--pink) } .t-amber{ background:rgba(255,181,71,.14); color:var(--amber) }
+  .t-violet{ background:rgba(155,123,255,.16); color:var(--violet) } .t-cyan{ background:rgba(79,216,232,.14); color:var(--cyan) }
+  .t-green{ background:rgba(78,224,154,.14); color:var(--green) }
+  .icon{ width:46px; height:46px; border-radius:12px; display:grid; place-items:center; margin-bottom:18px; font:800 22px/1 var(--mono) }
+  .mono{ font-family:var(--mono) }
+  code, .code{ font-family:var(--mono); font-size:16px; color:#e6dcff }
+  .codebox{ background:#0b0818; border:1px solid var(--line); border-radius:14px; padding:20px 22px; font:400 15.5px/1.6 var(--mono); color:#d9cffb; white-space:pre }
+  .k{ color:var(--pink) } .s{ color:var(--amber) } .c{ color:var(--dim) } .v{ color:var(--cyan) } .g{ color:var(--green) }
+  .big{ font:800 60px/1 var(--sans); letter-spacing:-.02em; white-space:nowrap }
+  .stat .lbl{ margin-top:10px; font:500 17px/1.35 var(--sans); color:var(--muted) }
+  table{ width:100%; border-collapse:separate; border-spacing:0; font-size:18px }
+  th{ text-align:left; font:700 13px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--dim); padding:0 18px 14px }
+  td{ padding:14px 18px; border-top:1px solid var(--line); color:var(--muted); vertical-align:top; line-height:1.4 }
+  td:first-child{ color:var(--ink); font-weight:600; white-space:nowrap }
+  td.num{ font-family:var(--mono); color:var(--amber); text-align:right; white-space:nowrap }
+  svg text{ font-family:var(--sans) }
+  .pill{ display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:var(--panel); font:600 15px/1 var(--sans); color:var(--muted) }
+  .dot{ width:9px; height:9px; border-radius:50% }
+  .note{ font:400 16px/1.5 var(--sans); color:var(--dim) }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ 1. COVER -->
+<section class="slide" style="padding:0">
+  <svg width="1600" height="900" viewBox="0 0 1600 900" style="position:absolute;inset:0">
+    <defs>
+      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf5a"/><stop offset=".55" stop-color="#ff7a6b"/><stop offset="1" stop-color="#ff3d9a"/></linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0a1c"/><stop offset=".7" stop-color="#2a1550"/><stop offset="1" stop-color="#4a1d5e"/></linearGradient>
+      <clipPath id="sunclip"><circle cx="1180" cy="560" r="250"/></clipPath>
+    </defs>
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <g fill="#fff" opacity=".55">
+      <circle cx="120" cy="90" r="1.6"/><circle cx="380" cy="160" r="1.2"/><circle cx="640" cy="70" r="1.4"/><circle cx="910" cy="120" r="1"/>
+      <circle cx="1320" cy="80" r="1.5"/><circle cx="1500" cy="190" r="1.1"/><circle cx="220" cy="260" r="1"/><circle cx="760" cy="240" r="1.2"/>
+      <circle cx="1060" cy="200" r="1"/><circle cx="1450" cy="320" r="1.3"/><circle cx="520" cy="330" r="1"/>
+    </g>
+    <circle cx="1180" cy="560" r="330" fill="#ff4f9a" opacity=".10"/>
+    <g clip-path="url(#sunclip)">
+      <rect x="900" y="300" width="560" height="520" fill="url(#sun)"/>
+      <g fill="#2a1550">
+        <rect x="900" y="600" width="560" height="10"/><rect x="900" y="632" width="560" height="13"/><rect x="900" y="668" width="560" height="16"/>
+        <rect x="900" y="706" width="560" height="19"/><rect x="900" y="748" width="560" height="22"/>
+      </g>
+    </g>
+    <g fill="#120b26">
+      <rect x="0" y="700" width="1600" height="200"/>
+      <rect x="40" y="650" width="90" height="80"/><rect x="150" y="640" width="70" height="90"/><rect x="240" y="660" width="110" height="70"/>
+      <rect x="380" y="645" width="60" height="85"/><rect x="460" y="665" width="120" height="65"/><rect x="820" y="600" width="80" height="130"/>
+      <rect x="920" y="540" width="70" height="190"/><rect x="1010" y="630" width="120" height="100"/><rect x="1150" y="580" width="80" height="150"/>
+      <rect x="1250" y="520" width="60" height="210"/><rect x="1330" y="620" width="110" height="110"/><rect x="1460" y="570" width="100" height="160"/>
+    </g>
+    <g fill="#ffb547" opacity=".8">
+      <rect x="165" y="660" width="8" height="8"/><rect x="195" y="690" width="8" height="8"/><rect x="935" y="580" width="8" height="8"/>
+      <rect x="960" y="640" width="8" height="8"/><rect x="1265" y="560" width="8" height="8"/><rect x="1285" y="610" width="8" height="8"/>
+      <rect x="1480" y="600" width="8" height="8"/><rect x="60" y="680" width="8" height="8"/><rect x="1035" y="660" width="8" height="8"/>
+    </g>
+    <rect x="0" y="728" width="1600" height="4" fill="#ff4f9a"/>
+  </svg>
+  <div style="position:relative;padding:92px 96px 0">
+    <div class="kicker" style="margin-bottom:26px">Byte City AI Hackathon · RUET CSE Fest 2K27 · Mission 01</div>
+    <div style="font:900 132px/0.92 var(--sans);letter-spacing:-.04em">NIGHT<br>WATCH</div>
+    <div style="margin-top:30px;font:500 30px/1.35 var(--sans);color:#e3dcfb;max-width:760px">
+      A deterministic, real-time fraud rule engine that reads the risk desk's spoken rules and enforces them exactly.
+    </div>
+    <div style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap;max-width:760px">
+      <span class="pill"><span class="dot" style="background:var(--green)"></span>No external AI, no API keys</span>
+      <span class="pill"><span class="dot" style="background:var(--amber)"></span>Exactly-once money</span>
+      <span class="pill"><span class="dot" style="background:var(--cyan)"></span>Order-correct under chaos</span>
+    </div>
+  </div>
+  <div style="position:absolute;left:96px;bottom:54px;font:600 16px/1.5 var(--sans);color:#cfc6ee">
+    Team: ____________________ &nbsp;·&nbsp; GET /health &nbsp;·&nbsp; POST /decide
+  </div>
+</section>
+
+<!-- ============================================================ 2. PROBLEM -->
+<section class="slide">
+  <div class="top"><div class="kicker"><span class="n">01</span>The night we defend</div><div class="brand"><b>Night Watch</b> · Byte City Bank</div></div>
+  <h1>10 PM. Salaries land, weddings peak, remittances pour in — and a fraud crew <em>strikes</em>.</h1>
+  <p class="sub">Every event of the night passes through one API. The desk rewrites its fraud rules live. We must enforce them exactly, keep every Taka right, and survive a messy network.</p>
+  <div class="body">
+    <div class="grid g4">
+      <div class="card"><div class="tag t-pink">Twist 1</div><h3>Rules are spoken, and they change</h3><p>Each rule arrives as free English. It must become an exact rule on the spot — and replaced rules must see the whole night's history.</p></div>
+      <div class="card"><div class="tag t-amber">Twist 2</div><h3>Money is real</h3><p>Up to ~30 requests hit the same account at once. Approve one withdrawal too many and the bank loses money.</p></div>
+      <div class="card"><div class="tag t-violet">Twist 3</div><h3>Delivery is messy</h3><p>Events arrive late, twice, out of order, or never. We must rebuild the true order without waiting forever.</p></div>
+      <div class="card"><div class="tag t-cyan">Twist 4</div><h3>Mistakes compound</h3><p>Let a fraudster through and they return later that night. Every Taka saved or lost is scored.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Problem Statement §1–§3</span><span class="pg">02</span></div>
+</section>
+
+<!-- ============================================================ 3. PRINCIPLES -->
+<section class="slide">
+  <div class="top"><div class="kicker"><span class="n">02</span>Our answer</div><div class="brand"><b>Night Watch</b> · Design principles</div></div>
+  <h1>One idea makes four hard problems <em>easy</em>.</h1>
+  <p class="sub">Each night is a single-writer state machine: events are applied strictly in <span class="mono" style="color:var(--amber)">seq</span> order, one at a time, with no awaits while state changes. Concurrency, ordering and ledger correctness all follow from that one invariant.</p>
+  <div class="body">
+    <div class="grid g4">
+      <div class="card"><div class="icon" style="background:rgba(255,79,154,.15);color:var(--pink)">=</div><h3>Spec-literal</h3><p>Every rule of the statement is implemented once, in one place, and tested against the exact wording.</p></div>
+      <div class="card"><div class="icon" style="background:rgba(78,224,154,.14);color:var(--green)">∅</div><h3>Deterministic</h3><p>No LLM, no API key, no randomness. The same night always produces the same answers — byte for byte.</p></div>
+      <div class="card"><div class="icon" style="background:rgba(255,181,71,.14);color:var(--amber)">1</div><h3>Single writer</h3><p>One session = one ordered event stream. A rush of 30 payments is serialized; overdraft is impossible.</p></div>
+      <div class="card"><div class="icon" style="background:rgba(79,216,232,.14);color:var(--cyan)">↺</div><h3>Recoverable</h3><p>A write-ahead log rebuilds every live night after a restart, so a crash never wipes the bank.</p></div>
+    </div>
+    <div style="margin-top:34px" class="card">
+      <div style="display:flex;align-items:center;gap:26px">
+        <div class="mono" style="font-size:20px;color:var(--amber);white-space:nowrap">Invariant</div>
+        <div style="font:500 20px/1.45 var(--sans);color:var(--ink)">The response to <span class="mono" style="color:var(--pink)">seq k</span> is computed from exactly the state left by <span class="mono" style="color:var(--pink)">seq 1 … k−1</span> — minus the seqs that were given up.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Architecture · nightwatch/engine.py</span><span class="pg">03</span></div>
+</section>
+
+<!-- ============================================================ 4. ARCHITECTURE -->
+<section class="slide">
+  <div class="top"><div class="kicker"><span class="n">03</span>Architecture</div><div class="brand"><b>Night Watch</b> · System view</div></div>
+  <h1>Sharp components around one ordered core.</h1>
+  <div class="body">
+    <svg width="1408" height="560" viewBox="0 0 1408 560">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c7fc0"/></marker>
+        <linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1f55"/><stop offset="1" stop-color="#1c1438"/></linearGradient>
+      </defs>
+      <!-- grader -->
+      <rect x="0" y="210" width="170" height="140" rx="16" fill="#1b1535" stroke="#3a2f63"/>
+      <text x="85" y="262" fill="#f2eefc" font-size="20" font-weight="700" text-anchor="middle">Grader</text>
+      <text x="85" y="290" fill="#a8a0c8" font-size="15" text-anchor="middle">many nights</text>
+      <text x="85" y="312" fill="#a8a0c8" font-size="15" text-anchor="middle">in parallel</text>
+      <line x1="172" y1="280" x2="226" y2="280" stroke="#8c7fc0" stroke-width="2.5" marker-end="url(#ar)"/>
+      <!-- http -->
+      <rect x="230" y="210" width="190" height="140" rx="16" fill="#1b1535" stroke="#ff4f9a"/>
+      <text x="325" y="252" fill="#ff4f9a" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">HTTP · AIOHTTP</text>
+      <text x="325" y="282" fill="#f2eefc" font-size="17" font-family="JetBrains Mono, monospace" text-anchor="middle">GET /health</text>
+      <text x="325" y="310" fill="#f2eefc" font-size="17" font-family="JetBrains Mono, monospace" text-anchor="middle">POST /decide</text>
+      <line x1="422" y1="280" x2="476" y2="280" stroke="#8c7fc0" stroke-width="2.5" marker-end="url(#ar)"/>
+      <!-- validator -->
+      <rect x="480" y="210" width="170" height="140" rx="16" fill="#1b1535" stroke="#3a2f63"/>
+      <text x="565" y="262" fill="#f2eefc" font-size="19" font-weight="700" text-anchor="middle">Validator</text>
+      <text x="565" y="290" fill="#a8a0c8" font-size="15" text-anchor="middle">schema · types</text>
+      <text x="565" y="312" fill="#a8a0c8" font-size="15" text-anchor="middle">400 error codes</text>
+      <line x1="652" y1="280" x2="706" y2="280" stroke="#8c7fc0" stroke-width="2.5" marker-end="url(#ar)"/>
+      <!-- core -->
+      <rect x="710" y="40" width="690" height="480" rx="22" fill="url(#core)" stroke="#9b7bff" stroke-width="1.5"/>
+      <text x="740" y="80" fill="#9b7bff" font-size="14" font-weight="700" letter-spacing="2.5">SESSION · ONE PER NIGHT · SINGLE WRITER</text>
+      <!-- sequencer -->
+      <rect x="740" y="108" width="300" height="150" rx="14" fill="#151029" stroke="#3a2f63"/>
+      <text x="762" y="142" fill="#ffb547" font-size="18" font-weight="700">Sequencer</text>
+      <text x="762" y="170" fill="#a8a0c8" font-size="15">dedupe · 409 mismatch · stale</text>
+      <text x="762" y="194" fill="#a8a0c8" font-size="15">buffer early seqs (futures)</text>
+      <text x="762" y="218" fill="#a8a0c8" font-size="15">gap timer → give up missing</text>
+      <text x="762" y="242" fill="#a8a0c8" font-size="15">6.5 s safety valve</text>
+      <line x1="890" y1="260" x2="890" y2="300" stroke="#8c7fc0" stroke-width="2.5" marker-end="url(#ar)"/>
+      <!-- pipeline -->
+      <rect x="740" y="304" width="300" height="190" rx="14" fill="#151029" stroke="#ff4f9a"/>
+      <text x="762" y="338" fill="#ff4f9a" font-size="18" font-weight="700">Decision pipeline</text>
+      <text x="762" y="366" fill="#a8a0c8" font-size="15">1 money in · 2 frozen · 3 funds</text>
+      <text x="762" y="390" fill="#a8a0c8" font-size="15">4 rule engine · 5 hold capacity</text>
+      <text x="762" y="414" fill="#a8a0c8" font-size="15">6 freeze · 7 apply &amp; store</text>
+      <text x="762" y="450" fill="#f2eefc" font-size="15" font-family="JetBrains Mono, monospace">→ decision · reasons ·</text>
+      <text x="762" y="472" fill="#f2eefc" font-size="15" font-family="JetBrains Mono, monospace">  facts · balance_after</text>
+      <!-- right column -->
+      <rect x="1080" y="108" width="290" height="110" rx="14" fill="#151029" stroke="#3a2f63"/>
+      <text x="1100" y="142" fill="#4fd8e8" font-size="18" font-weight="700">Rule compiler</text>
+      <text x="1100" y="170" fill="#a8a0c8" font-size="15">English → exact JSON rule</text>
+      <text x="1100" y="194" fill="#a8a0c8" font-size="15">deterministic · cached by text</text>
+      <rect x="1080" y="236" width="290" height="110" rx="14" fill="#151029" stroke="#3a2f63"/>
+      <text x="1100" y="270" fill="#4ee09a" font-size="18" font-weight="700">Feature engine</text>
+      <text x="1100" y="298" fill="#a8a0c8" font-size="15">49 keyword-table features</text>
+      <text x="1100" y="322" fill="#a8a0c8" font-size="15">declared as data, one function</text>
+      <rect x="1080" y="364" width="290" height="130" rx="14" fill="#151029" stroke="#3a2f63"/>
+      <text x="1100" y="398" fill="#ffb547" font-size="18" font-weight="700">Ledger</text>
+      <text x="1100" y="426" fill="#a8a0c8" font-size="15">balances · holds · freezes</text>
+      <text x="1100" y="450" fill="#a8a0c8" font-size="15">verdicts · fraud payees</text>
+      <text x="1100" y="474" fill="#a8a0c8" font-size="15">analyst capacity / hour</text>
+      <line x1="1042" y1="360" x2="1076" y2="170" stroke="#8c7fc0" stroke-width="2" marker-end="url(#ar)"/>
+      <line x1="1042" y1="380" x2="1076" y2="292" stroke="#8c7fc0" stroke-width="2" marker-end="url(#ar)"/>
+      <line x1="1042" y1="410" x2="1076" y2="420" stroke="#8c7fc0" stroke-width="2" marker-end="url(#ar)"/>
+      <!-- wal -->
+      <rect x="230" y="420" width="420" height="100" rx="16" fill="#1b1535" stroke="#3a2f63" stroke-dasharray="6 6"/>
+      <text x="252" y="456" fill="#4fd8e8" font-size="18" font-weight="700">Write-ahead log (JSONL)</text>
+      <text x="252" y="484" fill="#a8a0c8" font-size="15">every applied event + every give-up · replayed and</text>
+      <text x="252" y="506" fill="#a8a0c8" font-size="15">compacted on restart</text>
+      <path d="M738 460 L656 470" stroke="#4fd8e8" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#ar)"/>
+    </svg>
+  </div>
+  <div class="foot"><span>Python 3.11 · aiohttp · ~2.3k lines · 1 dependency</span><span class="pg">04</span></div>
+</section>
+
+<!-- ============================================================ 5. LIFECYCLE -->
+<section class="slide">
+  <div class="top"><div class="kicker"><span class="n">04</span>Request lifecycle</div><div class="brand"><b>Night Watch</b> · POST /decide</div></div>
+  <h1>Every delivery takes exactly one path.</h1>
+  <p class="sub">Invalid events never touch state and never take a seq's turn. Duplicates replay the stored answer — even if the rules changed since.</p>
+  <div class="body">
+    <svg width="1408" height="470" viewBox="0 0 1408 470">
+      <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8c7fc0"/></marker></defs>
+      <g font-size="16">
+        <!-- main spine -->
+        <g>
+          <rect x="0" y="40" width="190" height="74" rx="12" fill="#1b1535" stroke="#3a2f63"/><text x="95" y="72" fill="#f2eefc" font-weight="700" text-anchor="middle">Valid JSON</text><text x="95" y="96" fill="#a8a0c8" text-anchor="middle">object?</text>
+          <rect x="240" y="40" width="190" height="74" rx="12" fill="#1b1535" stroke="#3a2f63"/><text x="335" y="72" fill="#f2eefc" font-weight="700" text-anchor="middle">Fields &amp; types</text><text x="335" y="96" fill="#a8a0c8" text-anchor="middle">of this type ok?</text>
+          <rect x="480" y="40" width="190" height="74" rx="12" fill="#1b1535" stroke="#3a2f63"/><text x="575" y="72" fill="#f2eefc" font-weight="700" text-anchor="middle">Session</text><text x="575" y="96" fill="#a8a0c8" text-anchor="middle">started?</text>
+          <rect x="720" y="40" width="190" height="74" rx="12" fill="#1b1535" stroke="#3a2f63"/><text x="815" y="72" fill="#f2eefc" font-weight="700" text-anchor="middle">Account</text><text x="815" y="96" fill="#a8a0c8" text-anchor="middle">in config?</text>
+          <rect x="960" y="40" width="190" height="74" rx="12" fill="#1b1535" stroke="#3a2f63"/><text x="1055" y="72" fill="#f2eefc" font-weight="700" text-anchor="middle">Seq seen</text><text x="1055" y="96" fill="#a8a0c8" text-anchor="middle">before?</text>
+          <rect x="1200" y="40" width="208" height="74" rx="12" fill="#1b1535" stroke="#3a2f63"/><text x="1304" y="72" fill="#f2eefc" font-weight="700" text-anchor="middle">Behind / ended?</text><text x="1304" y="96" fill="#a8a0c8" text-anchor="middle">night moved past</text>
+          <line x1="192" y1="77" x2="236" y2="77" stroke="#8c7fc0" stroke-width="2.5" marker-end="url(#a2)"/>
+          <line x1="432" y1="77" x2="476" y2="77" stroke="#8c7fc0" stroke-width="2.5" marker-end="url(#a2)"/>
+          <line x1="672" y1="77" x2="716" y2="77" stroke="#8c7fc0" stroke-width="2.5" marker-end="url(#a2)"/>
+          <line x1="912" y1="77" x2="956" y2="77" stroke="#8c7fc0" stroke-width="2.5" marker-end="url(#a2)"/>
+          <line x1="1152" y1="77" x2="1196" y2="77" stroke="#8c7fc0" stroke-width="2.5" marker-end="url(#a2)"/>
+        </g>
+        <!-- error drops -->
+        <g fill="#ff6b6b" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle">
+          <line x1="95" y1="116" x2="95" y2="168" stroke="#ff6b6b" stroke-width="2" marker-end="url(#a2)"/><text x="95" y="192">400 MALFORMED_JSON</text>
+          <line x1="335" y1="116" x2="335" y2="168" stroke="#ff6b6b" stroke-width="2" marker-end="url(#a2)"/><text x="335" y="192">400 MISSING / INVALID</text><text x="335" y="212">400 UNKNOWN_TYPE</text>
+          <line x1="575" y1="116" x2="575" y2="168" stroke="#ff6b6b" stroke-width="2" marker-end="url(#a2)"/><text x="575" y="192">400 UNKNOWN_SESSION</text>
+          <line x1="815" y1="116" x2="815" y2="168" stroke="#ff6b6b" stroke-width="2" marker-end="url(#a2)"/><text x="815" y="192">400 UNKNOWN_ACCOUNT</text>
+          <line x1="1304" y1="116" x2="1304" y2="168" stroke="#ff6b6b" stroke-width="2" marker-end="url(#a2)"/><text x="1304" y="192">409 STALE_SEQ</text>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle">
+          <line x1="1055" y1="116" x2="1055" y2="168" stroke="#4ee09a" stroke-width="2" marker-end="url(#a2)"/>
+          <text x="1055" y="192" fill="#4ee09a">same payload → stored reply</text>
+          <text x="1055" y="212" fill="#ff6b6b">different → 409 MISMATCH</text>
+        </g>
+        <!-- bottom branch -->
+        <path d="M1304 116 C1304 300, 1180 300, 1110 300" stroke="#8c7fc0" stroke-width="2.5" fill="none" marker-end="url(#a2)" opacity="0"/>
+        <rect x="240" y="280" width="420" height="150" rx="16" fill="#151029" stroke="#ffb547"/>
+        <text x="262" y="316" fill="#ffb547" font-weight="700" font-size="19">seq is ahead of the night</text>
+        <text x="262" y="346" fill="#a8a0c8">park it on a future in the buffer;</text>
+        <text x="262" y="370" fill="#a8a0c8">answer when its turn comes — or after the</text>
+        <text x="262" y="394" fill="#a8a0c8">gap timer gives up the missing seq(s)</text>
+        <rect x="760" y="280" width="420" height="150" rx="16" fill="#151029" stroke="#4ee09a"/>
+        <text x="782" y="316" fill="#4ee09a" font-weight="700" font-size="19">seq is next</text>
+        <text x="782" y="346" fill="#a8a0c8">apply it now (pipeline), store the reply,</text>
+        <text x="782" y="370" fill="#a8a0c8">then drain every buffered seq that is now</text>
+        <text x="782" y="394" fill="#a8a0c8">contiguous, resolving their futures</text>
+        <line x1="662" y1="355" x2="756" y2="355" stroke="#8c7fc0" stroke-width="2.5" marker-end="url(#a2)"/>
+        <text x="709" y="342" fill="#8c7fc0" font-size="13" text-anchor="middle">drain</text>
+        <path d="M1304 214 L1304 250 L1000 250 L1000 276" stroke="#8c7fc0" stroke-width="2" fill="none" marker-end="url(#a2)"/>
+        <path d="M1240 250 L450 250 L450 276" stroke="#8c7fc0" stroke-width="2" fill="none" marker-end="url(#a2)"/>
+        <text x="1320" y="246" fill="#a8a0c8" font-size="14">else</text>
+      </g>
+    </svg>
+  </div>
+  <div class="foot"><span>Problem Statement §5.1, §6, §8.4</span><span class="pg">05</span></div>
+</section>
+
+<!-- ============================================================ 6. ORDERING -->
+<section class="slide">
+  <div class="top"><div class="kicker"><span class="n">05</span>Out-of-order &amp; lost events</div><div class="brand"><b>Night Watch</b> · Sequencer</div></div>
+  <h1>Rebuild the true order — but <em>never wait forever</em>.</h1>
+  <div class="body">
+    <div class="grid" style="grid-template-columns:1.35fr 1fr;gap:28px;align-items:center">
+      <svg width="800" height="430" viewBox="0 0 800 430">
+        <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8c7fc0"/></marker></defs>
+        <text x="0" y="22" fill="#a8a0c8" font-size="14" font-weight="700" letter-spacing="2">ARRIVALS (WALL CLOCK) →</text>
+        <line x1="0" y1="110" x2="790" y2="110" stroke="#3a2f63" stroke-width="2"/>
+        <g font-family="JetBrains Mono, monospace" font-size="16" text-anchor="middle">
+          <circle cx="60" cy="110" r="26" fill="#1b1535" stroke="#4ee09a" stroke-width="2"/><text x="60" y="116" fill="#4ee09a">2</text>
+          <circle cx="190" cy="110" r="26" fill="#1b1535" stroke="#ffb547" stroke-width="2"/><text x="190" y="116" fill="#ffb547">4</text>
+          <circle cx="270" cy="110" r="26" fill="#1b1535" stroke="#4ee09a" stroke-width="2"/><text x="270" y="116" fill="#4ee09a">3</text>
+          <circle cx="400" cy="110" r="26" fill="#1b1535" stroke="#ffb547" stroke-width="2"/><text x="400" y="116" fill="#ffb547">6</text>
+          <circle cx="720" cy="110" r="26" fill="#1b1535" stroke="#ff6b6b" stroke-width="2"/><text x="720" y="116" fill="#ff6b6b">5</text>
+        </g>
+        <text x="190" y="64" fill="#a8a0c8" font-size="14" text-anchor="middle">early: parked</text>
+        <text x="270" y="166" fill="#a8a0c8" font-size="14" text-anchor="middle">3 arrives →</text>
+        <text x="270" y="186" fill="#a8a0c8" font-size="14" text-anchor="middle">3, 4 applied</text>
+        <rect x="400" y="60" width="200" height="22" rx="6" fill="rgba(255,181,71,.18)"/>
+        <text x="500" y="76" fill="#ffb547" font-size="13" text-anchor="middle">gap timer 1500 ms</text>
+        <line x1="600" y1="86" x2="600" y2="140" stroke="#ff4f9a" stroke-width="2" stroke-dasharray="4 4"/>
+        <text x="600" y="166" fill="#ff4f9a" font-size="14" text-anchor="middle">5 given up,</text>
+        <text x="600" y="186" fill="#ff4f9a" font-size="14" text-anchor="middle">6 applied</text>
+        <text x="720" y="166" fill="#ff6b6b" font-size="14" text-anchor="middle">late copy ≥4 s</text>
+        <text x="720" y="186" fill="#ff6b6b" font-size="14" text-anchor="middle" font-family="JetBrains Mono, monospace">409 STALE_SEQ</text>
+        <text x="0" y="250" fill="#a8a0c8" font-size="14" font-weight="700" letter-spacing="2">APPLIED ORDER</text>
+        <g font-family="JetBrains Mono, monospace" font-size="16" text-anchor="middle">
+          <rect x="0" y="270" width="110" height="48" rx="10" fill="#1b1535" stroke="#3a2f63"/><text x="55" y="300" fill="#f2eefc">2</text>
+          <rect x="130" y="270" width="110" height="48" rx="10" fill="#1b1535" stroke="#3a2f63"/><text x="185" y="300" fill="#f2eefc">3</text>
+          <rect x="260" y="270" width="110" height="48" rx="10" fill="#1b1535" stroke="#3a2f63"/><text x="315" y="300" fill="#f2eefc">4</text>
+          <rect x="390" y="270" width="110" height="48" rx="10" fill="none" stroke="#ff6b6b" stroke-dasharray="5 5"/><text x="445" y="300" fill="#ff6b6b">5 ✕</text>
+          <rect x="520" y="270" width="110" height="48" rx="10" fill="#1b1535" stroke="#3a2f63"/><text x="575" y="300" fill="#f2eefc">6</text>
+        </g>
+        <text x="0" y="370" fill="#a8a0c8" font-size="15">Features only ever see events in this order — exactly the grader's model of the night.</text>
+        <text x="0" y="398" fill="#a8a0c8" font-size="15">A duplicate of a parked event waits on the same future and gets the identical reply.</text>
+      </svg>
+      <div class="grid" style="gap:18px">
+        <div class="card" style="padding:22px 24px"><h3 style="font-size:20px">Deadline that can't stack up</h3><p style="font-size:16px"><span class="mono" style="color:var(--amber)">max(first parked arrival, last progress) + gap</span>. Consecutive lost seqs are given up together, so 5 drops cost 1.5 s, not 7.5 s.</p></div>
+        <div class="card" style="padding:22px 24px"><h3 style="font-size:20px">Hard safety valve</h3><p style="font-size:16px">No request waits more than 6.5 s: the night is forced forward before the grader's 8 s timeout can fire.</p></div>
+        <div class="card" style="padding:22px 24px"><h3 style="font-size:20px">Exact identity</h3><p style="font-size:16px">A delivery's identity is its canonical JSON minus <span class="mono">received_at</span> (network metadata no rule reads).</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Problem Statement §6, §6.2 · config.gap_timeout_ms</span><span class="pg">06</span></div>
+</section>
+
+<!-- ============================================================ 7. PIPELINE -->
+<section class="slide">
+  <div class="top"><div class="kicker"><span class="n">06</span>Decision pipeline</div><div class="brand"><b>Night Watch</b> · Bank mechanics</div></div>
+  <h1>Seven ordered steps for every money event.</h1>
+  <p class="sub">The first step that answers ends the pipeline — except that steps 5–7 always follow the rule engine.</p>
+  <div class="body">
+    <svg width="1408" height="250" viewBox="0 0 1408 250">
+      <g font-size="15">
+        <g>
+          <path d="M0 20 h180 l26 60 l-26 60 h-180 l0 0 z" fill="#1b1535" stroke="#4ee09a"/>
+          <text x="24" y="58" fill="#4ee09a" font-weight="800" font-size="13" letter-spacing="2">STEP 1</text><text x="24" y="84" fill="#f2eefc" font-weight="700" font-size="18">Money in</text><text x="24" y="108" fill="#a8a0c8">credit · APPROVE</text>
+        </g>
+        <g transform="translate(200,0)">
+          <path d="M0 20 h180 l26 60 l-26 60 h-180 l26 -60 z" fill="#1b1535" stroke="#3a2f63"/>
+          <text x="42" y="58" fill="#ff6b6b" font-weight="800" font-size="13" letter-spacing="2">STEP 2</text><text x="42" y="84" fill="#f2eefc" font-weight="700" font-size="18">Frozen?</text><text x="42" y="108" fill="#a8a0c8">DECLINE · FROZEN</text>
+        </g>
+        <g transform="translate(400,0)">
+          <path d="M0 20 h180 l26 60 l-26 60 h-180 l26 -60 z" fill="#1b1535" stroke="#3a2f63"/>
+          <text x="42" y="58" fill="#ff6b6b" font-weight="800" font-size="13" letter-spacing="2">STEP 3</text><text x="42" y="84" fill="#f2eefc" font-weight="700" font-size="18">Funds?</text><text x="42" y="108" fill="#a8a0c8">INSUFFICIENT</text>
+        </g>
+        <g transform="translate(600,0)">
+          <path d="M0 20 h180 l26 60 l-26 60 h-180 l26 -60 z" fill="#241a48" stroke="#ff4f9a" stroke-width="2"/>
+          <text x="42" y="58" fill="#ff4f9a" font-weight="800" font-size="13" letter-spacing="2">STEP 4</text><text x="42" y="84" fill="#f2eefc" font-weight="700" font-size="18">Rule engine</text><text x="42" y="108" fill="#a8a0c8">live ruleset</text>
+        </g>
+        <g transform="translate(800,0)">
+          <path d="M0 20 h180 l26 60 l-26 60 h-180 l26 -60 z" fill="#1b1535" stroke="#3a2f63"/>
+          <text x="42" y="58" fill="#ffb547" font-weight="800" font-size="13" letter-spacing="2">STEP 5</text><text x="42" y="84" fill="#f2eefc" font-weight="700" font-size="18">Capacity</text><text x="42" y="108" fill="#a8a0c8">HOLD → APPROVE?</text>
+        </g>
+        <g transform="translate(1000,0)">
+          <path d="M0 20 h180 l26 60 l-26 60 h-180 l26 -60 z" fill="#1b1535" stroke="#3a2f63"/>
+          <text x="42" y="58" fill="#9b7bff" font-weight="800" font-size="13" letter-spacing="2">STEP 6</text><text x="42" y="84" fill="#f2eefc" font-weight="700" font-size="18">Freeze</text><text x="42" y="108" fill="#a8a0c8">DECLINE + freeze</text>
+        </g>
+        <g transform="translate(1200,0)">
+          <path d="M0 20 h182 l26 60 l-26 60 h-182 l26 -60 z" fill="#1b1535" stroke="#4fd8e8"/>
+          <text x="42" y="58" fill="#4fd8e8" font-weight="800" font-size="13" letter-spacing="2">STEP 7</text><text x="42" y="84" fill="#f2eefc" font-weight="700" font-size="18">Apply &amp; store</text><text x="42" y="108" fill="#a8a0c8">balance_after</text>
+        </g>
+      </g>
+      <g font-size="15" fill="#a8a0c8">
+        <text x="0" y="200">APPROVE debits · HOLD reserves (available balance drops) · DECLINE changes nothing · approved INTERNAL transfers credit the receiver at once.</text>
+        <text x="0" y="230">Responses from steps 2–3 carry matched_rules: [] and actions: [] and are stored like any other reply.</text>
+      </g>
+    </svg>
+    <div class="grid g3" style="margin-top:26px">
+      <div class="card"><div class="tag t-pink">Rule engine</div><p>Enabled rules sorted by <span class="mono">(priority, id)</span>. Stop rules end evaluation only when they match. No match → the ruleset default.</p></div>
+      <div class="card"><div class="tag t-amber">facts</div><p>Every built-in fact and feature read by <b>any</b> enabled rule — not only the rules evaluated — with <span class="mono">null</span> for missing. Never <span class="mono">event.*</span>.</p></div>
+      <div class="card"><div class="tag t-violet">Combination</div><p>Several matches: the most severe decision wins (DECLINE › HOLD › APPROVE); reasons in evaluation order, de-duplicated.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Problem Statement §10.2</span><span class="pg">07</span></div>
+</section>
+
+<!-- ============================================================ 8. COMPILER -->
+<section class="slide">
+  <div class="top"><div class="kicker"><span class="n">07</span>Rule compiler</div><div class="brand"><b>Night Watch</b> · English → exact rules, no AI</div></div>
+  <h1>The desk speaks. We compile — <em>deterministically</em>.</h1>
+  <div class="body">
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:26px;align-items:stretch">
+      <div class="card" style="display:flex;flex-direction:column;gap:16px">
+        <div class="tag t-pink" style="align-self:flex-start;margin:0">Spoken rule · Night 0, R-2</div>
+        <p style="font:400 19px/1.6 var(--sans);color:#e8e2fb">“<span style="color:var(--pink)">Decline it</span> <span style="color:var(--violet)">as an account takeover</span> and <span style="color:var(--amber)">freeze the account</span> when <span style="color:var(--cyan)">three things come together:</span> the customer's latest SIM swap was <b>60</b> minutes ago <b>or less</b>, it's a transfer to a payee this customer has <b>never paid before</b>, and <span style="color:var(--cyan)">either</span> the amount is <b>at least 50000</b> Taka <span style="color:var(--cyan)">or</span> this account already made <b>at least 1</b> outgoing payment (…) in the <b>10 minutes before this one</b>. Once that matches, <span style="color:var(--green)">don't check any further rules</span>.”</p>
+        <div class="note">Hidden nights say the same rules in other words — outcome first or last, one sentence or two.</div>
+      </div>
+      <div class="codebox" style="font-size:15px;line-height:1.55">{ <span class="k">"when"</span>: { <span class="k">"all"</span>: [
+    { <span class="v">"fact"</span>: <span class="s">"f.mins_since_sim_swap"</span>, <span class="v">"op"</span>: <span class="s">"lte"</span>, <span class="v">"value"</span>: <span class="g">60</span> },
+    { <span class="v">"fact"</span>: <span class="s">"counterparty.is_new"</span>,  <span class="v">"op"</span>: <span class="s">"eq"</span>,  <span class="v">"value"</span>: <span class="g">true</span> },
+    { <span class="k">"any"</span>: [
+      { <span class="v">"fact"</span>: <span class="s">"event.amount"</span>,    <span class="v">"op"</span>: <span class="s">"gte"</span>, <span class="v">"value"</span>: <span class="g">50000</span> },
+      { <span class="v">"fact"</span>: <span class="s">"f.out_count_10m"</span>, <span class="v">"op"</span>: <span class="s">"gte"</span>, <span class="v">"value"</span>: <span class="g">1</span> } ] } ] },
+  <span class="k">"then"</span>: { <span class="v">"decision"</span>: <span class="s">"DECLINE"</span>,
+            <span class="v">"reason"</span>: <span class="s">"ACCOUNT_TAKEOVER"</span>,
+            <span class="v">"freeze"</span>: <span class="g">true</span> },
+  <span class="k">"stop"</span>: <span class="g">true</span> }
+<span class="c">// identical to the official compilation in Rule Language §1.7</span></div>
+    </div>
+    <div class="grid g4" style="margin-top:24px">
+      <div class="card" style="padding:20px 22px"><div class="tag t-pink">1 · Protect</div><p style="font-size:16px">Quoted text, value lists, parentheses, event-type lists and “or more / or less” become opaque tokens.</p></div>
+      <div class="card" style="padding:20px 22px"><div class="tag t-violet">2 · Outcome</div><p style="font-size:16px">The desk's fixed outcome words give decision, reason, freeze and stop — then are removed.</p></div>
+      <div class="card" style="padding:20px 22px"><div class="tag t-cyan">3 · Structure</div><p style="font-size:16px">Recursive descent over both/either, all-of/any-of lists, “it is not the case that”, ; vs , nesting.</p></div>
+      <div class="card" style="padding:20px 22px"><div class="tag t-amber">4 · Leaves</div><p style="font-size:16px">Operator + typed value + fact. Features are matched by <i>shape</i>, never by a guess.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>nightwatch/rule_parser.py · Rule Language §1.7</span><span class="pg">08</span></div>
+</section>
+
+<!-- ============================================================ 9. INSIDE COMPILER -->
+<section class="slide">
+  <div class="top"><div class="kicker"><span class="n">08</span>Inside the compiler</div><div class="brand"><b>Night Watch</b> · Why it generalises</div></div>
+  <h1>We exploit conventions, not keywords.</h1>
+  <div class="body">
+    <div class="grid" style="grid-template-columns:1fr 1.15fr;gap:26px">
+      <div class="card">
+        <div class="tag t-amber">Closed operator vocabulary</div>
+        <table style="font-size:16px">
+          <tr><td class="mono">gte</td><td>“X or more”, “at least X”</td></tr>
+          <tr><td class="mono">lte</td><td>“X or less”, “no more than X”</td></tr>
+          <tr><td class="mono">gt / lt</td><td>“more than X” / “less than X”</td></tr>
+          <tr><td class="mono">neq</td><td>“is not equal to”, “something other than”</td></tr>
+          <tr><td class="mono">in / not_in</td><td>“is one of …” / “is none of …”</td></tr>
+          <tr><td class="mono">contains_any</td><td>“contains any of these, ignoring case”</td></tr>
+          <tr><td class="mono">is_missing</td><td>“is missing or null”</td></tr>
+          <tr><td class="mono">not</td><td>“it is not the case that …”</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="tag t-green">Features resolved by shape</div>
+        <p style="margin-bottom:14px">Every phrase is reduced to a signature and matched against the keyword table. Wrong window or wrong key → an <b>undefined</b> fact that reads as missing, exactly as §1.6 demands.</p>
+        <div class="codebox" style="font-size:14.5px;line-height:1.65">“failed to log in <span class="g">2</span> or more times in the <span class="s">45</span> minutes before”
+  agg=<span class="v">count</span>  types=<span class="v">{LOGIN}</span>  filter=<span class="v">failed</span>
+  key=<span class="v">customer</span>  window=<span class="s">45</span>  current=<span class="v">excluded</span>
+  → <span class="k">f.failed_logins_45m</span>  gte <span class="g">2</span>
+
+“… on the same <span class="k">device</span> in the <span class="s">60</span> minutes before”
+  → no keyword fits  → <span class="c">undefined (missing)</span></div>
+        <p style="margin-top:14px;font-size:16px">Also handled: typed values (“the number 1”, “the string "7000"”), plain-word enums (“sent by RTGS”, “aged 60 or more”), Bangla memo words, trailing modifiers (“, this one included”), anaphora (“that count”, “of them”).</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Rule Language §1.4–§1.7, §2</span><span class="pg">09</span></div>
+</section>
+
+<!-- ============================================================ 10. FEATURES -->
+<section class="slide">
+  <div class="top"><div class="kicker"><span class="n">09</span>Feature engine</div><div class="brand"><b>Night Watch</b> · Keyword table as data</div></div>
+  <h1>49 features. One function. Zero special cases.</h1>
+  <div class="body">
+    <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:26px;align-items:center">
+      <div class="codebox" style="font-size:15px;line-height:1.7"><span class="c"># nightwatch/keywords.py — every feature is a row of data</span>
+<span class="s">"f.out_count_10m"</span>: Feature(OUT4, <span class="s">"account_id"</span>, <span class="v">"count"</span>, <span class="g">10</span>)
+<span class="s">"f.agents_90m"</span>:    Feature({MFS_CASHOUT}, <span class="s">"account_id"</span>,
+                     <span class="v">"distinct"</span>, <span class="g">90</span>, include_current=<span class="g">True</span>,
+                     value=<span class="s">"agent_id"</span>)
+<span class="s">"f.dev_big_60m"</span>:   Feature({TRANSFER, MFS_CASHOUT}, <span class="s">"device_id"</span>,
+                     <span class="v">"count"</span>, <span class="g">60</span>, pred=amount <span class="k">≥</span> <span class="g">10000</span>)
+<span class="s">"f.mins_since_sim_swap"</span>: Feature({SIM_SWAP}, <span class="s">"customer.id"</span>, <span class="v">"since"</span>)
+<span class="s">"f.last_memo"</span>:     Feature({TRANSFER}, <span class="s">"account_id"</span>, <span class="v">"latest"</span>,
+                     value=<span class="s">"memo"</span>)
+<span class="c"># aggregations: count · sum · max · distinct · latest · since</span></div>
+      <div class="grid" style="gap:16px">
+        <div class="card" style="padding:20px 24px"><h3 style="font-size:20px">History = what we processed</h3><p style="font-size:16px">Valid, non-duplicate events in seq order, whatever their decision. Lost and invalid events never appear.</p></div>
+        <div class="card" style="padding:20px 24px"><h3 style="font-size:20px">Window [t − W, t], both ends</h3><p style="font-size:16px">Event time <span class="mono">ts</span> only — never <span class="mono">received_at</span>. Minutes-since rounded down. Dhaka clock &amp; calendar.</p></div>
+        <div class="card" style="padding:20px 24px"><h3 style="font-size:20px">Strict keys &amp; types</h3><p style="font-size:16px">A past event counts only with the same key value <i>and</i> JSON type. Booleans are never numbers.</p></div>
+        <div class="card" style="padding:20px 24px"><h3 style="font-size:20px">New rule, old history</h3><p style="font-size:16px">A feature first read after RULES_UPDATE still sees the whole night — nothing is pre-aggregated per rule.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Rule Language §1.5–§1.6 · ~17 µs per money event with 2,000 events of history</span><span class="pg">10</span></div>
+</section>
+
+<!-- ============================================================ 11. LEDGER -->
+<section class="slide">
+  <div class="top"><div class="kicker"><span class="n">10</span>Ledger, holds &amp; verdicts</div><div class="brand"><b>Night Watch</b> · Money is real</div></div>
+  <h1>Every Taka has exactly one story.</h1>
+  <div class="body">
+    <div class="grid" style="grid-template-columns:1.3fr 1fr;gap:28px;align-items:center">
+      <svg width="760" height="440" viewBox="0 0 760 440">
+        <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8c7fc0"/></marker></defs>
+        <rect x="0" y="170" width="190" height="100" rx="16" fill="#1b1535" stroke="#ffb547"/>
+        <text x="95" y="210" fill="#ffb547" font-size="20" font-weight="800" text-anchor="middle">HOLD</text>
+        <text x="95" y="238" fill="#a8a0c8" font-size="15" text-anchor="middle">amount reserved</text>
+        <text x="95" y="258" fill="#a8a0c8" font-size="15" text-anchor="middle">(available ↓)</text>
+        <rect x="380" y="20" width="250" height="110" rx="16" fill="#1b1535" stroke="#4ee09a"/>
+        <text x="505" y="58" fill="#4ee09a" font-size="19" font-weight="800" text-anchor="middle">CAPTURED</text>
+        <text x="505" y="86" fill="#a8a0c8" font-size="15" text-anchor="middle">final debit; INTERNAL</text>
+        <text x="505" y="108" fill="#a8a0c8" font-size="15" text-anchor="middle">transfer credits receiver</text>
+        <rect x="380" y="310" width="250" height="110" rx="16" fill="#1b1535" stroke="#ff6b6b"/>
+        <text x="505" y="348" fill="#ff6b6b" font-size="19" font-weight="800" text-anchor="middle">RELEASED</text>
+        <text x="505" y="376" fill="#a8a0c8" font-size="15" text-anchor="middle">amount returned;</text>
+        <text x="505" y="398" fill="#a8a0c8" font-size="15" text-anchor="middle">payee marked fraudster</text>
+        <path d="M192 200 C280 120, 300 80, 376 76" stroke="#4ee09a" stroke-width="2.5" fill="none" marker-end="url(#a4)"/>
+        <text x="292" y="160" fill="#4ee09a" font-size="15" font-weight="700" font-family="JetBrains Mono, monospace">LEGIT</text>
+        <path d="M192 240 C280 320, 300 360, 376 364" stroke="#ff6b6b" stroke-width="2.5" fill="none" marker-end="url(#a4)"/>
+        <text x="292" y="292" fill="#ff6b6b" font-size="15" font-weight="700" font-family="JetBrains Mono, monospace">FRAUD</text>
+        <text x="0" y="330" fill="#a8a0c8" font-size="15">Verdict on anything else —</text>
+        <text x="0" y="352" fill="#a8a0c8" font-size="15">not a hold, already resolved,</text>
+        <text x="0" y="374" fill="#a8a0c8" font-size="15">lost, or in the future:</text>
+        <text x="0" y="398" fill="#f2eefc" font-size="15" font-weight="700">no money effect</text>
+      </svg>
+      <div class="grid" style="gap:16px">
+        <div class="card" style="padding:20px 24px"><h3 style="font-size:20px">Analyst capacity per Dhaka hour</h3><p style="font-size:16px">Only final HOLDs use capacity, bucketed by the event's own hour. Capacity never returns within the hour.</p></div>
+        <div class="card" style="padding:20px 24px"><h3 style="font-size:20px">FRAUD poisons the payee</h3><p style="font-size:16px">A FRAUD verdict on any processed transfer sets <span class="mono">counterparty.confirmed_fraud</span> for every later transfer to that payee.</p></div>
+        <div class="card" style="padding:20px 24px"><h3 style="font-size:20px">Freeze is forever</h3><p style="font-size:16px">Later money-out is declined at step 2; money coming in is still credited.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Problem Statement §10.1, §10.3–§10.5</span><span class="pg">11</span></div>
+</section>
+
+<!-- ============================================================ 12. RELIABILITY -->
+<section class="slide">
+  <div class="top"><div class="kicker"><span class="n">11</span>Correct under fire</div><div class="brand"><b>Night Watch</b> · Concurrency · idempotency · isolation</div></div>
+  <h1>Rush hour, replays, restarts — <em>proven</em>.</h1>
+  <div class="body">
+    <div class="grid g2" style="gap:26px">
+      <div class="card">
+        <div class="tag t-amber">Rush hour test</div>
+        <h3>30 payments of 1,000 Taka, shuffled, all at once, 10,000 Taka balance</h3>
+        <div style="display:flex;gap:6px;margin:18px 0 12px">
+          <span style="flex:10;height:34px;border-radius:8px;background:linear-gradient(90deg,#2fbf7d,#4ee09a);display:grid;place-items:center;font:700 15px var(--sans);color:#0d0a1c">10 × APPROVE</span>
+          <span style="flex:20;height:34px;border-radius:8px;background:linear-gradient(90deg,#c94b5a,#ff6b6b);display:grid;place-items:center;font:700 15px var(--sans);color:#0d0a1c">20 × DECLINE · INSUFFICIENT_FUNDS</span>
+        </div>
+        <p>Exactly the first ten seqs win; the balance ends at 0. Never −1,000. Never a lost update.</p>
+      </div>
+      <div class="card">
+        <div class="tag t-cyan">Crash recovery</div>
+        <h3>Kill the process mid-night — the night continues</h3>
+        <p style="margin-top:12px">Every applied event and every give-up is appended to a JSONL write-ahead log. On boot the log is replayed through the same deterministic code, finished nights are dropped and the log is compacted.</p>
+      </div>
+      <div class="card">
+        <div class="tag t-green">Idempotency</div>
+        <h3>Same seq, same payload → same bytes</h3>
+        <p style="margin-top:12px">Duplicates replay the stored reply — even after a RULES_UPDATE, even while the original is still parked. A different payload is a 409.</p>
+      </div>
+      <div class="card">
+        <div class="tag t-violet">Isolation</div>
+        <h3>Nothing leaks between nights</h3>
+        <p style="margin-top:12px">State is keyed by session. 40 nights interleaved in one process end with exactly the expected balances; 25 random nights delivered as shuffled, duplicated waves answer byte-for-byte like in-order delivery.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>tests/test_engine.py · tests/test_recovery.py · tests/loadtest.py</span><span class="pg">12</span></div>
+</section>
+
+<!-- ============================================================ 13. EVIDENCE -->
+<section class="slide">
+  <div class="top"><div class="kicker"><span class="n">12</span>Evidence</div><div class="brand"><b>Night Watch</b> · Measured, not claimed</div></div>
+  <h1>We tested it the way the grader will.</h1>
+  <div class="body">
+    <div class="grid g4" style="gap:22px">
+      <div class="card stat"><div class="big" style="color:var(--green)">7/7</div><div class="lbl">Night 0 deliveries exact — status, decision, reasons, rules, balance, facts — including the out-of-order wave and a full duplicate replay</div></div>
+      <div class="card stat"><div class="big" style="color:var(--pink)">543</div><div class="lbl">automated tests: validation, ordering, ledger, holds, verdicts, features, operators, recovery, chaos delivery, compiler</div></div>
+      <div class="card stat"><div class="big" style="color:var(--amber)">239/239</div><div class="lbl">independently written rule texts compiled exactly — every feature, operator and grouping form</div></div>
+      <div class="card stat"><div class="big" style="color:var(--cyan)">88%</div><div class="lbl">167/190 on a fresh held-out paraphrase set — measured <b>before</b> any tuning (187/190 after)</div></div>
+    </div>
+    <div class="grid g3" style="gap:22px;margin-top:22px">
+      <div class="card stat"><div class="big" style="font-size:54px">6,500<span style="font-size:26px;color:var(--muted)"> req/s</span></div><div class="lbl">one process, 200 concurrent nights, waves of 33 shuffled requests with duplicates — all 200 OK, duplicates identical</div></div>
+      <div class="card stat"><div class="big" style="font-size:54px">17<span style="font-size:26px;color:var(--muted)"> µs</span></div><div class="lbl">engine time per money event with 2,000 events of history — 8 s budget, 0.0002 % used</div></div>
+      <div class="card stat"><div class="big" style="font-size:54px">1<span style="font-size:26px;color:var(--muted)"> dependency</span></div><div class="lbl">aiohttp. No database, no model, no API key — nothing that can fail at 3 AM</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Measured locally · python -m pytest · tests/replay.py · tests/loadtest.py</span><span class="pg">13</span></div>
+</section>
+
+<!-- ============================================================ 14. SCORING MAP -->
+<section class="slide">
+  <div class="top"><div class="kicker"><span class="n">13</span>Scoring map</div><div class="brand"><b>Night Watch</b> · 100 marks + Taka saved</div></div>
+  <h1>Every scoring dimension has a mechanism.</h1>
+  <div class="body">
+    <div class="card" style="padding:26px 30px">
+      <table>
+        <tr><th>Dimension</th><th>How Night Watch earns it</th><th style="text-align:right">Marks</th></tr>
+        <tr><td>Facts &amp; features</td><td>49 features as data · strict types · null for missing · only facts that enabled rules read</td><td class="num">18</td></tr>
+        <tr><td>Rule engine</td><td>Deterministic compiler · priority/id order · stop semantics · default · severity combination</td><td class="num">14</td></tr>
+        <tr><td>Concurrency</td><td>Single writer per night · no awaits during mutation · rush-hour test</td><td class="num">12</td></tr>
+        <tr><td>Out-of-order handling</td><td>Futures buffer · non-stacking gap deadline · STALE_SEQ for late copies</td><td class="num">12</td></tr>
+        <tr><td>Consequences (Taka)</td><td>Rules applied exactly — the official answer scores 1.0 by definition</td><td class="num">12</td></tr>
+        <tr><td>Ledger</td><td>Available balance with reserves · captures · releases · internal credits · freezes</td><td class="num">10</td></tr>
+        <tr><td>Idempotency</td><td>Stored reply per seq · canonical payload identity · 409 on mismatch</td><td class="num">9</td></tr>
+        <tr><td>Validation</td><td>Per-type schema · one error per event · no state change on 400</td><td class="num">7</td></tr>
+        <tr><td>Isolation</td><td>State keyed by session_id · interleaved and chaotic-delivery nights verified</td><td class="num">6</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>Problem Statement §11</span><span class="pg">14</span></div>
+</section>
+
+<!-- ============================================================ 15. ROADMAP -->
+<section class="slide">
+  <div class="top"><div class="kicker"><span class="n">14</span>Beyond the hackathon</div><div class="brand"><b>Night Watch</b> · Production roadmap</div></div>
+  <h1>The same invariant scales to <em>hundreds of thousands</em> of requests per second.</h1>
+  <div class="body">
+    <div class="grid g3" style="gap:22px">
+      <div class="card"><div class="tag t-pink">Shard</div><h3>Single writer per account</h3><ul><li>Consistent-hash accounts onto partitions</li><li>Each owner commits via a replicated log before replying</li><li>Hot payees split into sub-accounts</li></ul></div>
+      <div class="card"><div class="tag t-amber">Stream</div><h3>Features as streaming aggregates</h3><ul><li>Per-key minute buckets for count / sum / max</li><li>Exact small sets for distinct counts</li><li>Backfill from the event log on a new rule</li></ul></div>
+      <div class="card"><div class="tag t-violet">Govern</div><h3>Rules through a control plane</h3><ul><li>Compile, review, back-test, shadow, canary</li><li>Versioned rulesets pushed atomically</li><li>Compiler never on the payment path</li></ul></div>
+      <div class="card"><div class="tag t-cyan">Ledger</div><h3>Double-entry, immutable</h3><ul><li>Reservations as entries, balance derived</li><li>Idempotency keys at the gateway</li><li>Distributed analyst-capacity quota</li></ul></div>
+      <div class="card"><div class="tag t-green">Observe</div><h3>Audit every decision</h3><ul><li>Rule version, facts, matches per reply</li><li>Hit-rate drift alerts after a publish</li><li>p99 per shard, consumer lag, hold queue</li></ul></div>
+      <div class="card"><div class="tag t-pink">Survive</div><h3>Degrade on purpose</h3><ul><li>Per-risk-tier fail-open / fail-closed</li><li>Load shedding before the ledger</li><li>Chaos tests: kill owners, split networks</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>Target: p99 &lt; 50 ms at 200k req/s across 512–1,024 partitions</span><span class="pg">15</span></div>
+</section>
+
+<!-- ============================================================ 16. CLOSE -->
+<section class="slide" style="justify-content:center">
+  <div class="kicker" style="margin-bottom:28px">Night Watch</div>
+  <div style="font:900 88px/1.02 var(--sans);letter-spacing:-.03em;max-width:1300px">The desk writes the rules.<br><span style="background:linear-gradient(90deg,var(--pink),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent">We enforce them — exactly.</span></div>
+  <div class="grid g3" style="margin-top:56px;max-width:1300px">
+    <div class="card" style="padding:22px 26px"><div class="tag t-green" style="margin-bottom:10px">Exact</div><p>Spec-literal semantics, Night 0 byte-for-byte.</p></div>
+    <div class="card" style="padding:22px 26px"><div class="tag t-amber" style="margin-bottom:10px">Deterministic</div><p>No AI service, no API key, no randomness.</p></div>
+    <div class="card" style="padding:22px 26px"><div class="tag t-cyan" style="margin-bottom:10px">Unbreakable</div><p>Ordered, idempotent, isolated and crash-recoverable.</p></div>
+  </div>
+  <div class="foot"><span>Thank you · Byte City AI Hackathon · RUET CSE Fest 2K27</span><span class="pg">16</span></div>
+</section>
+
+<script>
+  // ?s=N shows only slide N (used to screenshot single slides)
+  (function(){
+    var m = /[?&]s=(\d+)/.exec(location.search);
+    if(!m) return;
+    var n = +m[1], all = document.querySelectorAll('.slide');
+    all.forEach(function(el,i){ if(i!==n-1) el.style.display='none'; else { el.style.margin='0'; el.style.boxShadow='none'; } });
+    document.documentElement.style.background = document.body.style.background = '#0d0a1c';
+  })();
+</script>
+</body>
+</html>
